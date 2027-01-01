@@ -1,8 +1,7 @@
 # FlowDesk
 
-**Enterprise Workflow, Approval & Business Process Automation Platform**
+Enterprise Workflow and Approval Automation Platform
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.109-green.svg)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-blue.svg)](https://www.postgresql.org/)
@@ -10,59 +9,31 @@
 
 ---
 
-## 📋 Project Status
-
-**Current Status:** Phase 1-2 Complete (Architecture + Foundation)
-
-- ✅ **Phase 1:** Requirements & Architecture (100% Complete)
-  - 115+ pages of professional documentation
-  - Complete system architecture
-  - Database design (15 tables)
-  - Microservices design
-  
-- ✅ **Phase 2:** Workflow Service Foundation (100% Complete)
-  - FastAPI application structure
-  - SQLAlchemy models
-  - Alembic migrations setup
-  - Authentication & security
-  - Docker infrastructure
-  
-- 📋 **Phase 3-9:** Designed and ready for implementation
-  - API endpoints designed (35+ endpoints)
-  - Frontend structure created
-  - Power Platform documented
-  - Monitoring configured
-  - CI/CD designed
-
-**See [PROJECT_STATUS_FINAL.md](PROJECT_STATUS_FINAL.md) for complete status.**
-
----
-
 ## Overview
 
-FlowDesk is a production-quality enterprise application demonstrating microservices architecture, event-driven design, and comprehensive full-stack development skills. It automates internal company request and approval processes.
+FlowDesk automates internal company request and approval processes including purchase requests, expense reimbursements, and access requests with configurable multi-stage approval workflows.
 
 ### Key Features
 
-- 🔄 **Multi-Stage Approvals** - Automated routing through manager, finance, and admin approval chains
-- 🏢 **Microsoft Power Platform Integration** - Power Apps for employees, Power Automate for orchestration
-- 🔒 **Enterprise Security** - Microsoft Entra ID OAuth 2.0, RBAC, department-level isolation
-- 📊 **Real-Time Analytics** - Spending trends, approval metrics, operational insights
-- 🔔 **Multi-Channel Notifications** - Email and Microsoft Teams integration
-- 📝 **Complete Audit Trail** - Every action logged with full history
-- ⚙️ **Configurable Policies** - Change approval thresholds without code deployment
-- 🔍 **Distributed Tracing** - OpenTelemetry instrumentation across services
+- Multi-stage approval workflows (Manager → Finance → Admin)
+- Three request types: Purchase, Reimbursement, Access
+- Role-based authorization (Employee, Manager, Finance, Administrator)
+- Configurable approval policies and thresholds
+- Complete audit trail
+- Microsoft Power Platform integration
+- Real-time notifications (Email, Teams)
+- Analytics and reporting dashboards
 
 ---
 
 ## Architecture
 
-FlowDesk implements a genuine microservices architecture with two independently deployable backend services:
+Microservices architecture with two independently deployable services:
 
 ```
 ┌─────────────────┐     ┌──────────────────┐
 │   Power Apps    │     │  React Dashboard │
-│  Canvas App     │     │   (Management)   │
+│  (Employees)    │     │  (Management)    │
 └────────┬────────┘     └────────┬─────────┘
          │                       │
          └──────────┬────────────┘
@@ -85,315 +56,241 @@ FlowDesk implements a genuine microservices architecture with two independently 
                     │
          ┌──────────▼──────────┐
          │   Redis Streams     │
-         │ (Event Bus)         │
+         │   (Event Bus)       │
          └─────────────────────┘
 ```
 
-### Services
-
-#### Workflow Service
-- **Responsibility**: Request lifecycle management, approval orchestration, policy enforcement
-- **Technology**: Python, FastAPI, SQLAlchemy, PostgreSQL
-- **Port**: 8000
-
-#### Notification Service
-- **Responsibility**: Multi-channel notification delivery, retry logic, delivery tracking
-- **Technology**: Python, FastAPI, Redis Streams, PostgreSQL
-- **Port**: 8001
-
-Both services are **genuinely independent**:
-- ✅ Separate databases (no shared data)
-- ✅ Event-driven communication via Redis Streams
-- ✅ Independent deployment and scaling
-- ✅ Isolated failure domains
+**Services communicate via Redis Streams** (event-driven, async, fault-tolerant)
 
 ---
 
 ## Technology Stack
 
 ### Backend
-- **Python 3.11+** - Primary backend language
-- **FastAPI** - Modern async web framework
-- **SQLAlchemy** - ORM with async support
-- **Alembic** - Database migrations
-- **PostgreSQL 15+** - Relational database
-- **Redis 7+** - Event streaming and caching
-- **Pydantic** - Data validation
+- Python 3.11+ / FastAPI
+- SQLAlchemy (async ORM)
+- Alembic (migrations)
+- PostgreSQL 15+
+- Redis 7+ Streams
+- Pydantic (validation)
 
 ### Frontend
-- **React 18** - UI library
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Build tool
-- **Tailwind CSS** - Utility-first CSS
-- **React Router** - Client-side routing
-- **React Query** - Data fetching and caching
+- React 18 / TypeScript
+- Vite
+- TailwindCSS
+- React Router
+- TanStack Query
 
 ### Microsoft Power Platform
-- **Power Apps** - Employee-facing canvas app
-- **Power Automate** - Approval workflow orchestration
-- **Custom Connector** - FlowDesk API integration
-- **Microsoft Entra ID** - OAuth 2.0 authentication
-
-### Monitoring & Observability
-- **Prometheus** - Metrics collection
-- **Grafana** - Metrics visualization
-- **OpenTelemetry** - Distributed tracing
-- **Jaeger** - Trace visualization
+- Power Apps (employee interface)
+- Power Automate (approval orchestration)
+- Custom Connector (API integration)
+- Microsoft Entra ID (OAuth 2.0)
 
 ### Infrastructure
-- **Docker** - Containerization
-- **Docker Compose** - Local orchestration
-- **Caddy** - Reverse proxy with auto HTTPS
-- **GitHub Actions** - CI/CD
-- **AWS** - Cloud deployment target
+- Docker / Docker Compose
+- Prometheus (metrics)
+- Grafana (dashboards)
+- OpenTelemetry (tracing)
+- Jaeger (trace visualization)
+- Caddy (reverse proxy)
+
+### Testing
+- Pytest (backend)
+- Vitest (frontend)
+- React Testing Library
+- Playwright (E2E)
 
 ---
 
-## Getting Started
+## Quick Start
 
 ### Prerequisites
-
 - Docker Desktop 20.10+
 - Docker Compose 2.0+
-- Node.js 18+ (for local frontend development)
-- Python 3.11+ (for local backend development)
-- Git
+- Python 3.11+ (for local dev)
+- Node.js 18+ (for frontend dev)
 
-### Quick Start (Docker Compose)
+### Run with Docker Compose
 
 ```bash
-# Clone the repository
-git clone https://github.com/username/flowdesk.git
+# Clone repository
+git clone <repo-url>
 cd flowdesk
 
-# Copy environment variables
+# Copy environment file
 cp .env.example .env
-
-# Edit .env with your configuration
-nano .env
 
 # Start all services
 docker-compose up -d
 
-# Run database migrations
+# Run migrations
 docker-compose exec workflow-service alembic upgrade head
-docker-compose exec notification-service alembic upgrade head
 
-# Load seed data
-docker-compose exec workflow-service python scripts/seed_data.py
-
-# Access the application
-# React Dashboard: http://localhost
-# Workflow API Docs: http://localhost/workflow/docs
-# Notification API Docs: http://localhost/notification/docs
+# Access services
+# Workflow API: http://localhost:8000/api/v1/docs
 # Grafana: http://localhost:3000 (admin/admin)
 # Prometheus: http://localhost:9090
 # Jaeger: http://localhost:16686
 ```
 
-### Default Test Credentials
+### Local Development
 
-| Role | Email | Password |
-|------|-------|----------|
-| Employee | employee@flowdesk.demo | password123 |
-| Manager | manager@flowdesk.demo | password123 |
-| Finance | finance@flowdesk.demo | password123 |
-| Admin | admin@flowdesk.demo | password123 |
-
-**⚠️ Change these in production!**
-
----
-
-## Development
-
-### Local Development Setup
-
-#### Backend Services
-
+**Backend (Workflow Service):**
 ```bash
-# Workflow Service
 cd services/workflow-service
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
 pip install -r requirements-dev.txt
-
-# Create local database
-createdb flowdesk_workflow_dev
-
-# Run migrations
 alembic upgrade head
-
-# Start development server
 uvicorn app.main:app --reload --port 8000
-
-# Run tests
-pytest
 ```
 
-```bash
-# Notification Service
-cd services/notification-service
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-pip install -r requirements-dev.txt
-
-# Create local database
-createdb flowdesk_notification_dev
-
-# Run migrations
-alembic upgrade head
-
-# Start development server
-uvicorn app.main:app --reload --port 8001
-
-# Start background worker
-python -m app.worker
-
-# Run tests
-pytest
-```
-
-#### Frontend
-
+**Frontend:**
 ```bash
 cd frontend
 npm install
-
-# Start development server
 npm run dev
-
-# Run tests
-npm test
-
-# Type check
-npm run type-check
-
-# Lint
-npm run lint
-
-# Build for production
-npm run build
 ```
 
-### Running Tests
-
+**Tests:**
 ```bash
-# All backend tests
-docker-compose exec workflow-service pytest
-docker-compose exec notification-service pytest
+# Backend tests
+cd services/workflow-service
+pytest
 
 # Frontend tests
-cd frontend && npm test
-
-# Integration tests
-cd tests/integration && pytest
-
-# Contract tests
-cd tests/contract && pytest
-
-# End-to-end tests (requires all services running)
-cd tests/e2e && playwright test
+cd frontend
+npm test
 ```
-
----
-
-## Deployment
-
-### Docker Build
-
-```bash
-# Build all images
-docker-compose build
-
-# Build specific service
-docker-compose build workflow-service
-
-# Tag for registry
-docker tag flowdesk-workflow:latest registry.company.com/flowdesk-workflow:1.0.0
-
-# Push to registry
-docker push registry.company.com/flowdesk-workflow:1.0.0
-```
-
-### AWS Deployment
-
-See [docs/deployment.md](docs/deployment.md) for detailed AWS deployment instructions.
-
-**High-level steps:**
-1. Provision RDS PostgreSQL instances (workflow_db, notification_db)
-2. Provision ElastiCache Redis cluster
-3. Create S3 bucket for document storage
-4. Deploy services to EC2 or ECS
-5. Configure Application Load Balancer
-6. Set up CloudWatch monitoring
-7. Configure Route 53 DNS
 
 ---
 
 ## API Documentation
 
-### Workflow Service API
+Once running:
+- **Swagger UI:** http://localhost:8000/api/v1/docs
+- **ReDoc:** http://localhost:8000/api/v1/redoc
 
-- **OpenAPI Docs**: http://localhost/workflow/docs
-- **ReDoc**: http://localhost/workflow/redoc
+### Key Endpoints
 
-**Key Endpoints:**
 ```
 POST   /api/v1/auth/login
 POST   /api/v1/requests/purchase
+POST   /api/v1/requests/reimbursement
+POST   /api/v1/requests/access
 POST   /api/v1/requests/{id}/approve
 POST   /api/v1/requests/{id}/reject
 GET    /api/v1/approvals/pending
 GET    /api/v1/analytics/dashboard
 ```
 
-### Notification Service API
+---
 
-- **OpenAPI Docs**: http://localhost/notification/docs
+## Database Schema
 
-**Key Endpoints:**
-```
-GET    /api/v1/notifications
-GET    /api/v1/notifications/{id}/status
-POST   /api/v1/notifications/{id}/retry
-```
+**Workflow Service (12 tables):**
+- `users`, `departments`, `role_assignments` (auth & org)
+- `requests`, `purchase_request_details`, `reimbursement_details`, `access_request_details` (requests)
+- `approval_policies`, `approval_steps` (approvals)
+- `audit_logs` (audit trail)
+- `outbox_events`, `idempotency_records` (event publishing)
+
+**Notification Service (3 tables):**
+- `notification_events`, `notification_templates`, `notification_deliveries`
+
+---
+
+## Microservices Design
+
+### Workflow Service
+- Request lifecycle management
+- Approval orchestration
+- Policy enforcement
+- Event publishing (transactional outbox)
+
+### Notification Service
+- Event consumption (Redis Streams)
+- Multi-channel delivery (Email, Teams)
+- Retry logic with exponential backoff
+- Idempotent event processing
+
+**Communication:** Event-driven via Redis Streams (no direct database access between services)
+
+---
+
+## Security
+
+- Microsoft Entra ID OAuth 2.0 (production)
+- JWT authentication (1-hour expiry)
+- Role-based access control (RBAC)
+- Department-level isolation
+- Input validation (Pydantic)
+- Password hashing (bcrypt)
+- Audit logging
+- Rate limiting
+- CORS configuration
 
 ---
 
 ## Monitoring
 
 ### Prometheus Metrics
-
-Access Prometheus at http://localhost:9090
-
-**Key Metrics:**
-- `http_requests_total` - Total HTTP requests by endpoint and status
-- `http_request_duration_seconds` - Request latency histogram
-- `workflow_requests_total` - Total workflow requests by type and state
-- `notification_deliveries_total` - Total notifications by channel and status
-- `redis_stream_lag` - Event processing lag
-- `database_connections_active` - Active DB connections
+- `http_requests_total`
+- `http_request_duration_seconds`
+- `workflow_requests_total`
+- `notification_deliveries_total`
 
 ### Grafana Dashboards
-
-Access Grafana at http://localhost:3000 (admin/admin)
-
-**Dashboards:**
-1. **System Overview** - All services health and performance
-2. **Workflow Service** - Request metrics, approval rates, processing time
-3. **Notification Service** - Delivery success rate, retry statistics, channel breakdown
-4. **Infrastructure** - Database, Redis, container metrics
+- System overview
+- Workflow service metrics
+- Notification service metrics
 
 ### Distributed Tracing
+- OpenTelemetry instrumentation
+- Jaeger UI for trace visualization
+- Cross-service request tracing
 
-Access Jaeger at http://localhost:16686
+---
 
-**Example Traces:**
-- Request creation → Approval → Notification delivery
-- Failed notification with retry attempts
-- Cross-service event flow
+## Testing
+
+```bash
+# Backend tests (Pytest)
+cd services/workflow-service
+pytest --cov=app --cov-report=html
+
+# Frontend tests (Vitest)
+cd frontend
+npm test -- --coverage
+
+# E2E tests (Playwright)
+cd tests/e2e
+playwright test
+```
+
+**Coverage Target:** 80%
+
+---
+
+## Deployment
+
+### Docker Build
+```bash
+docker-compose build
+docker-compose push
+```
+
+### AWS Deployment
+See [docs/deployment.md](docs/deployment.md) for AWS deployment instructions.
+
+**Components:**
+- RDS PostgreSQL (Multi-AZ)
+- ElastiCache Redis
+- EC2 / ECS for services
+- Application Load Balancer
+- S3 (document storage)
+- CloudWatch (monitoring)
 
 ---
 
@@ -401,158 +298,34 @@ Access Jaeger at http://localhost:16686
 
 ```
 flowdesk/
-├── frontend/                     # React dashboard
-│   ├── src/
-│   │   ├── api/                 # API client
-│   │   ├── components/          # React components
-│   │   ├── pages/               # Route pages
-│   │   ├── hooks/               # Custom hooks
-│   │   └── types/               # TypeScript types
-│   └── tests/
 ├── services/
-│   ├── workflow-service/        # Core workflow logic
-│   │   ├── app/
-│   │   │   ├── api/            # API routes
-│   │   │   ├── models/         # SQLAlchemy models
-│   │   │   ├── schemas/        # Pydantic schemas
-│   │   │   ├── services/       # Business logic
-│   │   │   └── main.py         # FastAPI app
-│   │   ├── alembic/            # Database migrations
-│   │   └── tests/
-│   └── notification-service/    # Notification delivery
-│       ├── app/
-│       │   ├── api/
-│       │   ├── models/
-│       │   ├── worker.py       # Background event processor
-│       │   └── main.py
-│       ├── alembic/
-│       └── tests/
-├── workers/
-│   └── notification-worker/    # Standalone worker process
-├── power-platform/
-│   ├── custom-connector/       # OpenAPI definition
-│   ├── power-apps/             # Canvas app export
-│   └── power-automate/         # Flow definitions
-├── infrastructure/
-│   ├── docker/                 # Dockerfiles
-│   ├── caddy/                  # Reverse proxy config
-│   ├── prometheus/             # Prometheus config
-│   ├── grafana/                # Grafana dashboards
-│   ├── opentelemetry/          # OTel collector config
-│   └── deployment/             # AWS deployment scripts
-├── tests/
-│   ├── integration/            # Cross-service integration tests
-│   ├── contract/               # API and event contract tests
-│   └── e2e/                    # Playwright E2E tests
-├── docs/
-│   ├── requirements.md         # Product requirements
-│   ├── architecture.md         # System architecture
-│   ├── microservices.md        # Microservices design
-│   ├── database-design.md      # Database schemas
-│   ├── api-documentation.md    # API reference
-│   ├── authentication-security.md
-│   ├── monitoring.md
-│   ├── testing.md
-│   ├── ci-cd.md
-│   ├── deployment.md
-│   ├── power-platform-setup.md
-│   └── agile-workflow.md
-├── .github/
-│   ├── workflows/
-│   │   ├── ci-backend.yml
-│   │   ├── ci-frontend.yml
-│   │   ├── integration-tests.yml
-│   │   └── deploy.yml
-│   ├── ISSUE_TEMPLATE/
-│   └── pull_request_template.md
-├── docker-compose.yml
-├── .env.example
-├── README.md
-└── IMPLEMENTATION_STATUS.md
+│   ├── workflow-service/      # Core workflow logic
+│   └── notification-service/  # Notification delivery
+├── frontend/                  # React dashboard
+├── power-platform/            # Power Apps, Power Automate
+├── infrastructure/            # Docker, Prometheus, Grafana
+├── tests/                     # Integration, contract, E2E tests
+├── docs/                      # Technical documentation
+└── docker-compose.yml
 ```
-
----
-
-## Contributing
-
-### Branching Strategy
-
-- `main` - Production-ready code
-- `develop` - Integration branch for features
-- `feature/*` - Feature branches
-- `bugfix/*` - Bug fix branches
-- `release/*` - Release preparation branches
-
-### Commit Convention
-
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
-
-```
-feat: add expense reimbursement approval flow
-fix: prevent duplicate approval events
-docs: update API documentation
-test: add contract tests for notification service
-refactor: extract approval policy evaluation to service
-chore: update dependencies
-```
-
-### Pull Request Process
-
-1. Create feature branch from `develop`
-2. Implement feature with tests
-3. Ensure all tests pass locally
-4. Update documentation if needed
-5. Create PR with description and acceptance criteria
-6. Address review comments
-7. Squash and merge when approved
-
----
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
 ## Documentation
 
-- [Product Requirements](docs/requirements.md)
-- [System Architecture](docs/architecture.md)
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
 - [Microservices Design](docs/microservices.md)
-- [Database Design](docs/database-design.md)
-- [API Documentation](docs/api-documentation.md)
-- [Authentication & Security](docs/authentication-security.md)
-- [Monitoring & Observability](docs/monitoring.md)
-- [Testing Strategy](docs/testing.md)
-- [CI/CD Pipeline](docs/ci-cd.md)
-- [Deployment Guide](docs/deployment.md)
-- [Power Platform Setup](docs/power-platform-setup.md)
-- [Agile Workflow](docs/agile-workflow.md)
+- [Power Platform Setup](power-platform/README.md)
 
 ---
 
-## Support
+## License
 
-For questions, issues, or contributions:
-
-- **Issues**: https://github.com/username/flowdesk/issues
-- **Discussions**: https://github.com/username/flowdesk/discussions
-- **Email**: support@flowdesk.demo
+MIT License - See [LICENSE](LICENSE) file for details
 
 ---
 
-## Acknowledgments
+## Contact
 
-Built with modern technologies and best practices to demonstrate enterprise software engineering capabilities.
-
-**Portfolio Project by [Your Name]**
-
-Demonstrating:
-- Microservices architecture
-- Event-driven design
-- Microsoft Power Platform integration
-- Enterprise security patterns
-- Production-grade monitoring
-- Comprehensive testing
-- Cloud deployment
-- DevOps practices
+For questions or contributions, please open an issue.
