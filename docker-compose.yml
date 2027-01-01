@@ -1,0 +1,153 @@
+# FlowDesk - Docker Compose Configuration
+version: '3.8'
+
+services:
+  # Workflow Service Database
+  workflow-db:
+    image: postgres:15
+    container_name: flowdesk-workflow-db
+    environment:
+      POSTGRES_USER: workflow
+      POSTGRES_PASSWORD: workflow_password
+      POSTGRES_DB: workflow_db
+    volumes:
+      - workflow-db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - flowdesk-network
+
+  # Notification Service Database
+  notification-db:
+    image: postgres:15
+    container_name: flowdesk-notification-db
+    environment:
+      POSTGRES_USER: notification
+      POSTGRES_PASSWORD: notification_password
+      POSTGRES_DB: notification_db
+    volumes:
+      - notification-db-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notification"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - flowdesk-network
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: flowdesk-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - flowdesk-network
+
+  # Workflow Service
+  workflow-service:
+    build:
+      context: ./services/workflow-service
+      dockerfile: Dockerfile
+    container_name: flowdesk-workflow-service
+    environment:
+      WORKFLOW_DATABASE_URL: postgresql+asyncpg://workflow:workflow_password@workflow-db:5432/workflow_db
+      WORKFLOW_REDIS_URL: redis://redis:6379/0
+      WORKFLOW_API_HOST: 0.0.0.0
+      WORKFLOW_API_PORT: 8000
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    depends_on:
+      workflow-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    restart: unless-stopped
+
+  # Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: flowdesk-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - flowdesk-network
+    restart: unless-stopped
+
+  # Grafana
+  grafana:
+    image: grafana/grafana:latest
+    container_name: flowdesk-grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - flowdesk-network
+    restart: unless-stopped
+
+  # Jaeger (Distributed Tracing)
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: flowdesk-jaeger
+    environment:
+      - COLLECTOR_ZIPKIN_HOST_PORT=:9411
+    ports:
+      - "5775:5775/udp"
+      - "6831:6831/udp"
+      - "6832:6832/udp"
+      - "5778:5778"
+      - "16686:16686"  # Jaeger UI
+      - "14268:14268"
+      - "14250:14250"
+      - "9411:9411"
+    networks:
+      - flowdesk-network
+    restart: unless-stopped
+
+volumes:
+  workflow-db-data:
+    name: flowdesk-workflow-db-data
+  notification-db-data:
+    name: flowdesk-notification-db-data
+  redis-data:
+    name: flowdesk-redis-data
+  prometheus-data:
+    name: flowdesk-prometheus-data
+  grafana-data:
+    name: flowdesk-grafana-data
+
+networks:
+  flowdesk-network:
+    name: flowdesk-network
+    driver: bridge
