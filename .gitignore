@@ -1,0 +1,408 @@
+# FlowDesk - Git Ignore
+
+# ============================================================================
+# Environment Variables
+# ============================================================================
+.env
+.env.local
+.env.*.local
+
+# ============================================================================
+# Python
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+test-results/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ============================================================================
+# Node / Frontend
+# ============================================================================
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage
+
+# Production
+build
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vite
+.vite
+
+# TypeScript
+*.tsbuildinfo
+
+# ============================================================================
+# Database
+# ============================================================================
+
+# PostgreSQL
+*.pgsql
+*.sql~
+*.backup
+
+# SQLite
+*.sqlite
+*.db
+
+# Database dumps
+*.dump
+*.sql.gz
+
+# ============================================================================
+# Docker
+# ============================================================================
+
+# Docker volumes
+docker-compose.override.yml
+.docker/
+
+# ============================================================================
+# IDE
+# ============================================================================
+
+# Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json.example
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+.idea_modules/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ============================================================================
+# OS
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================================================
+# Secrets and Credentials
+# ============================================================================
+
+# API Keys
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Certificates
+*.crt
+*.cer
+*.der
+
+# Secrets
+secrets/
+.secrets/
+credentials/
+.credentials/
+
+# ============================================================================
+# Logs and Temporary Files
+# ============================================================================
+
+# Application logs
+*.log
+logs/
+log/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# ============================================================================
+# Build Artifacts
+# ============================================================================
+
+# Python wheels
+*.whl
+
+# Compiled files
+*.pyc
+*.pyo
+*.class
+
+# ============================================================================
+# Monitoring and Observability
+# ============================================================================
+
+# Prometheus data
+prometheus/data/
+
+# Grafana data
+grafana/data/
+
+# Jaeger data
+jaeger/data/
+
+# ============================================================================
+# Power Platform
+# ============================================================================
+
+# Power Apps unpacked files (keep .msapp exports)
+power-platform/power-apps/unpacked/
+
+# ============================================================================
+# Testing
+# ============================================================================
+
+# Playwright
+playwright-report/
+test-results/
+playwright/.cache/
+
+# E2E test artifacts
+tests/e2e/screenshots/
+tests/e2e/videos/
+
+# ============================================================================
+# Documentation
+# ============================================================================
+
+# Compiled documentation
+docs/_build/
+docs/.doctrees/
+
+# ============================================================================
+# Project Specific
+# ============================================================================
+
+# Seed data (keep example, ignore instance-specific)
+**/seed_data_instance.py
+
+# Upload directories (keep gitkeep)
+uploads/
+!uploads/.gitkeep
+
+# Cache directories
+.cache/
+cache/
+
+# Local development overrides
+docker-compose.local.yml
+.env.development.local
+
+# ============================================================================
+# Alembic
+# ============================================================================
+
+# Alembic temporary files
+alembic/*.pyc
+alembic/versions/*.pyc
+
+# ============================================================================
+# AWS / Cloud
+# ============================================================================
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# AWS credentials (should be in ~/.aws/)
+.aws/
+
+# ============================================================================
+# Misc
+# ============================================================================
+
+# Archives
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Large files (use Git LFS if needed)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Notes (personal development notes)
+notes.txt
+TODO.local.md
+SCRATCH.md
